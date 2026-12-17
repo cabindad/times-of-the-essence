@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ask John - Time's of the Essence Submission Form</title><style>
+body{margin:0;background:#f6efe1;color:#2b1b0c;font-family:Georgia,serif}
+header{text-align:center;padding:42px 18px 10px}h1{text-transform:uppercase;letter-spacing:.04em;margin:8px 0}
+header p{font-size:18px;max-width:680px;margin:10px auto}
+main{max-width:680px;margin:18px auto 40px;padding:26px 28px;background:#fffaf0;border:1px solid #b99353;box-shadow:0 4px 14px rgba(42,27,12,.16)}
+label{display:block;margin:18px 0 6px;font-weight:bold}
+input,select,textarea{width:100%;box-sizing:border-box;font:inherit;padding:11px;border:1px solid #b99353;background:#fff;color:#2b1b0c}
+textarea{min-height:150px}
+button{font:inherit;font-size:18px;padding:13px 26px;margin-top:24px;border:1px solid #7a5a2e;background:#2b1b0c;color:#fff;cursor:pointer;width:100%}
+.note{font-size:15px;text-align:center;margin-top:16px}footer{text-align:center;padding:0 20px 34px}a{color:#7a5a2e}
+</style></head><body>
+<header><img src="store-images/logo-wide.png" alt="Time's of the Essence" style="max-width:760px;width:92%;height:auto;mix-blend-mode:multiply">
+<h1 style="font-size:30px">Submission Form</h1>
+<p>Seen a watch or clock you like? Have a question about one you own - what it is, what it might be worth, or whether it can be fixed? Send John an inquiry.</p>
+<p><a href="store.html">&larr; Back to the online store</a> &nbsp;&bull;&nbsp; <a href="index.html">Homepage</a></p></header>
+<main><form id="inquiry">
+<label for="name">Your name *</label><input id="name" required autocomplete="name" placeholder="Your name">
+<label for="email">Your email *</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<label for="phone">Phone (optional)</label><input id="phone" type="tel" autocomplete="tel" placeholder="Best number to reach you">
+<label for="type">What is this about?</label><select id="type">
+<option>An item I saw on the website</option>
+<option>A watch or clock I own - question / value / repair</option>
+<option>Selling or trading a watch or clock</option>
+<option>Markets - where to find Time's of the Essence</option>
+<option>Something else</option></select>
+<label for="item">Item name (if about something on the site)</label><input id="item" placeholder="e.g. Embassy by Gruen Rectangular Tank Watch">
+<label for="msg">Your question or message *</label>
+<textarea id="msg" required placeholder="Tell John what you are seeing, or describe your watch or clock - brand, markings, condition, and what you would like to know."></textarea>
+<button type="submit">Send inquiry to John</button>
+<p class="note">Tapping send opens your email app with your inquiry filled in, addressed to <strong>john@timesoftheessence.net</strong> - just press send there. You can attach photos of your watch or clock in that email.</p>
+</form></main>
+<footer>Time's of the Essence - watches and clocks selected by John Hernandez. Pomona / La Verne, CA.</footer>
+<script>
+document.getElementById('inquiry').addEventListener('submit',function(e){e.preventDefault();
+var v=function(id){return document.getElementById(id).value.trim()};
+var subject='Website inquiry: '+v('type')+(v('item')?' - '+v('item'):'');
+var body='Name: '+v('name')+'\nEmail: '+v('email')+'\nPhone: '+(v('phone')||'(not given)')+'\nAbout: '+v('type')+'\nItem: '+(v('item')||'(none named)')+'\n\n'+v('msg')+'\n\n- Sent from the Time\'s of the Essence submission form';
+location.href='mailto:john@timesoftheessence.net?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);});
+</script></body></html>
